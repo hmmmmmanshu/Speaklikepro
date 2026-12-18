@@ -195,70 +195,97 @@ export const TopicScreen = ({
           Pick a subject to start:
         </p>
 
-        {/* Subject cloud \u2014 stays stable; subtopics open in the panel below */}
+        {/* Subject boxes: one expands in place to show its questions */}
         <div
           id="subjects"
-          className="mt-10 flex flex-wrap justify-center gap-2.5 fade-up relative z-10 scroll-mt-40"
+          className="mt-10 grid grid-flow-row-dense grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 text-left fade-up relative z-10 scroll-mt-40"
           style={{ animationDelay: "260ms" }}
         >
-          {(topics ?? []).map((c, i) => {
+          {(topics ?? []).map((c) => {
             const isActive = active?.id === c.id;
+
+            if (isActive) {
+              return (
+                <div
+                  key={c.id}
+                  className="col-span-full rounded-2xl border border-premium/50 bg-paper p-5 sm:p-6 shadow-md fade-blur-in"
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <h3 className="font-serif text-[22px] text-ink">{c.name}</h3>
+                      {c.description && (
+                        <p className="mt-1 font-serif italic text-[15px] text-ink-soft leading-relaxed">
+                          {c.description}
+                        </p>
+                      )}
+                    </div>
+                    <button
+                      onClick={() => setActive(null)}
+                      aria-label={`Close ${c.name}`}
+                      className="shrink-0 rounded-full px-2 text-[20px] leading-none text-whisper transition-colors duration-300 hover:text-premium"
+                    >
+                      &times;
+                    </button>
+                  </div>
+                  <p className="mt-5 text-[12px] tracking-[0.16em] uppercase text-whisper">
+                    Pick a question
+                  </p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {c.subtopics.map((s, j) => (
+                      <button
+                        key={s.id}
+                        onClick={() =>
+                          onSelect({
+                            topicName: c.name,
+                            subtopicId: s.id,
+                            subtopicName: s.name,
+                          })
+                        }
+                        className="inline-flex items-center rounded-full border border-ink/15 bg-paper px-4 py-2 text-[13px] text-ink shadow-sm transition-all duration-300 hover:border-premium hover:text-premium hover:-translate-y-px fade-up"
+                        style={{
+                          animationDelay: `${j * 40}ms`,
+                          transitionTimingFunction: "var(--transition-quiet)",
+                        }}
+                      >
+                        {s.name}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              );
+            }
 
             return (
               <button
                 key={c.id}
-                onClick={() => setActive(isActive ? null : c)}
-                aria-pressed={isActive}
-                className={cn(
-                  "pill transition-all duration-300",
-                  isActive
-                    ? "bg-premium text-premium-foreground border-premium hover:bg-premium/90 shadow-md"
-                    : "hover:border-ink/20",
-                )}
-                style={{ animationDelay: `${260 + i * 30}ms` }}
+                onClick={() => setActive(c)}
+                aria-expanded={false}
+                className="group flex min-h-[88px] flex-col justify-between rounded-2xl border border-hairline bg-paper p-4 text-left transition-all duration-300 hover:-translate-y-px hover:border-premium/50 hover:shadow-sm"
+                style={{ transitionTimingFunction: "var(--transition-quiet)" }}
               >
-                {c.name}
+                <span className="font-serif text-[18px] leading-tight text-ink group-hover:text-premium transition-colors duration-300">
+                  {c.name}
+                </span>
+                <span className="mt-3 text-[12px] text-whisper">
+                  {c.subtopics.length}{" "}
+                  {c.subtopics.length === 1 ? "question" : "questions"}
+                </span>
               </button>
             );
           })}
-        </div>
 
-        {/* Subtopic panel \u2014 reserved space keeps the cloud from jumping */}
-        <div className="mt-9 min-h-[148px] flex items-start justify-center px-2">
-          {active ? (
-            <div key={active.id} className="w-full max-w-md fade-blur-in">
-              {active.description && (
-                <p className="font-serif italic text-[16px] text-ink-soft leading-relaxed mb-6">
-                  {active.description}
-                </p>
-              )}
-              <div className="flex flex-wrap justify-center gap-2.5">
-                {active.subtopics.map((s, j) => (
-                  <button
-                    key={s.id}
-                    onClick={() =>
-                      onSelect({
-                        topicName: active.name,
-                        subtopicId: s.id,
-                        subtopicName: s.name,
-                      })
-                    }
-                    className="inline-flex items-center justify-center rounded-full border border-ink/15 bg-paper px-4 py-2 text-[13px] text-ink shadow-sm transition-all duration-300 hover:border-premium hover:text-premium hover:-translate-y-px whitespace-nowrap fade-up"
-                    style={{
-                      animationDelay: `${j * 45}ms`,
-                      transitionTimingFunction: "var(--transition-quiet)",
-                    }}
-                  >
-                    {s.name}
-                  </button>
-                ))}
-              </div>
-            </div>
-          ) : (
-            <p className="text-[13px] text-whisper fade-in">
-              Choose a subject, then a question to speak on.
-            </p>
-          )}
+          {/* Bring your own topic, not built yet */}
+          <div
+            aria-disabled="true"
+            className="flex min-h-[88px] flex-col justify-between rounded-2xl border border-dashed border-ink/20 bg-paper-tint p-4"
+          >
+            <span className="font-serif text-[18px] leading-tight text-ink-soft">
+              Bring your own topic
+            </span>
+            <span className="mt-3 inline-flex w-fit items-center rounded-full bg-premium/15 px-2.5 py-0.5 text-[11px] font-medium tracking-wide text-premium">
+              Coming soon
+            </span>
+          </div>
         </div>
 
         <p

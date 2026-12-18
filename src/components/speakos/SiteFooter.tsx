@@ -1,4 +1,5 @@
 import type { TopicWithSubtopics } from "@/types/speakos";
+import { ShineText } from "./ShineText";
 
 type FooterLink = { label: string; onClick: () => void };
 
@@ -100,6 +101,7 @@ export const SiteFooter = ({
               <FooterColumn
                 title="Comprehendly"
                 links={[
+                  { label: "Who it\u2019s for", onClick: () => onScrollTo("who") },
                   { label: "About", onClick: () => onScrollTo("about") },
                   { label: "Questions", onClick: () => onScrollTo("questions") },
                 ]}
@@ -119,7 +121,7 @@ export const SiteFooter = ({
           aria-hidden
           className="relative mt-16 sm:mt-20 select-none whitespace-nowrap text-center font-serif leading-[0.9] tracking-tight text-white/[0.09] text-[8.8vw]"
         >
-          Think clearly. Speak simply.
+          <ShineText tone="light">Know it. Articulate it.</ShineText>
         </p>
 
         <div className="relative max-w-6xl mx-auto px-6 sm:px-10">

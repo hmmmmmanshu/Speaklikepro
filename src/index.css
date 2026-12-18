@@ -171,7 +171,7 @@
 
 /* Text shine: a light band sweeps left to right across the whole line,
    once every 3s (about 1.2s of sweep, then a pause). */
-.text-shine {
+.shine-sweep {
   background-image: linear-gradient(
     100deg,
     transparent 0%,
@@ -188,8 +188,20 @@
   background-clip: text;
   animation: textShine 3s ease-in-out infinite;
 }
-.text-shine,
-.text-shine * {
+.shine-sweep-light {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 40%,
+    hsl(48 100% 68% / 0.55) 47%,
+    hsl(48 100% 78% / 0.9) 50%,
+    hsl(48 100% 68% / 0.55) 53%,
+    transparent 60%,
+    transparent 100%
+  );
+}
+.shine-sweep,
+.shine-sweep * {
   color: transparent !important;
 }
 @keyframes textShine {
@@ -198,5 +210,30 @@
   100% { background-position: 0% 0; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .text-shine { animation: none; background-image: none; }
+  .shine-sweep { animation: none; background-image: none; }
+}
+
+/* Bento grid motion (How it works). */
+.bento-wave {
+  transform-origin: center;
+  animation: bentoWave 1.1s ease-in-out infinite alternate;
+}
+@keyframes bentoWave {
+  from { transform: scaleY(0.25); }
+  to   { transform: scaleY(1); }
+}
+.bento-float {
+  animation: bentoFloat 5s ease-in-out infinite alternate;
+}
+@keyframes bentoFloat {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-7px); }
+}
+.bento-paused .bento-wave,
+.bento-paused .bento-float {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .bento-wave,
+  .bento-float { animation: none; }
 }
