@@ -168,3 +168,35 @@
     50%      { transform: scale(1.04); box-shadow: 0 0 0 18px hsl(var(--ink) / 0); }
   }
 }
+
+/* Text shine: a light band sweeps left to right across the whole line,
+   once every 3s (about 1.2s of sweep, then a pause). */
+.text-shine {
+  background-image: linear-gradient(
+    100deg,
+    transparent 0%,
+    transparent 38%,
+    hsl(40 95% 55% / 0.9) 46%,
+    hsl(34 90% 40%) 50%,
+    hsl(40 95% 55% / 0.9) 54%,
+    transparent 62%,
+    transparent 100%
+  );
+  background-size: 250% 100%;
+  background-repeat: no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  animation: textShine 3s ease-in-out infinite;
+}
+.text-shine,
+.text-shine * {
+  color: transparent !important;
+}
+@keyframes textShine {
+  0%   { background-position: 100% 0; }
+  40%  { background-position: 0% 0; }
+  100% { background-position: 0% 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .text-shine { animation: none; background-image: none; }
+}

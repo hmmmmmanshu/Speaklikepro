@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { cn } from "@/lib/utils";
+import { ShineText } from "@/components/speakos/ShineText";
 import { useTopics } from "@/hooks/use-content";
 import type { SubtopicSelection, TopicWithSubtopics } from "@/types/speakos";
 
@@ -14,16 +15,31 @@ const FAQS = [
     a: "No. This is a thinking app. Public speaking apps care about your hand gestures and filler words. We care about whether your brain actually holds original, structured thoughts.",
   },
   {
-    q: "Who is this for?",
-    a: 'Founders who need to pitch clearly, students who need to defend their ideas, people preparing for dates who want to sound interesting, and anyone tired of having a brain full of bookmarks but a mouth full of "umms" and "likes."',
-  },
-  {
     q: "How does the AI judge me?",
     a: "It doesn\u2019t care about your accent or if you stuttered once. It listens for structure, depth of understanding, and originality. Did you just memorize the article, or did you actually synthesize the ideas?",
   },
   {
     q: "Why only 3 minutes?",
     a: "Constraints breed clarity. If you can\u2019t explain a concept in 3 minutes, you don\u2019t understand it well enough. We force you to get to the point.",
+  },
+];
+
+const AUDIENCES = [
+  {
+    who: "Founders",
+    why: "You know your market cold, then freeze when an investor asks you to explain it in a minute. Practise turning what you know into a pitch that holds together.",
+  },
+  {
+    who: "Students",
+    why: "Reading the chapter isn\u2019t the same as being able to defend it. Find out whether you can explain the idea before the viva, the seminar or the exam does.",
+  },
+  {
+    who: "Interview candidates",
+    why: "\u201CWalk me through it\u201D is where prepared answers fall apart. Build the habit of structuring your thinking out loud, under a clock.",
+  },
+  {
+    who: "Curious readers",
+    why: "A brain full of bookmarks and a mouth full of \u201Cumm\u201D. If you read a lot but struggle to explain what any of it actually said, start here.",
   },
 ];
 
@@ -92,7 +108,13 @@ export const TopicScreen = ({
           >
             Comprehendly
           </button>
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-5 sm:gap-7">
+            <button
+              onClick={() => scrollToId("who")}
+              className="text-[14px] text-ink-soft transition-colors duration-300 hover:text-ink"
+            >
+              Who it&rsquo;s for
+            </button>
             <button
               onClick={() => scrollToId("about")}
               className="text-[14px] text-ink-soft transition-colors duration-300 hover:text-ink"
@@ -128,9 +150,9 @@ export const TopicScreen = ({
           className="font-serif text-[40px] sm:text-[52px] leading-[1.15] text-ink fade-up"
           style={{ animationDelay: "80ms" }}
         >
-          Read. Speak.
+          You know the topic.
           <br className="hidden sm:block" />{" "}
-          <span className="text-premium">Build Depth.</span>
+          <span className="text-premium">Can you articulate it?</span>
         </h1>
 
         <div
@@ -142,12 +164,14 @@ export const TopicScreen = ({
           className="mt-12 max-w-xl mx-auto text-[15px] leading-[1.8] text-whisper fade-up"
           style={{ animationDelay: "180ms" }}
         >
-          Read a topic for{" "}
-          <span className="text-premium font-medium">3 minutes</span>. Speak
-          about it for{" "}
-          <span className="text-premium font-medium">3 minutes</span>. Test your
-          understanding, expose your blind spots, and build true{" "}
-          <span className="text-ink">clarity</span> over time.
+          Anyone can talk. Turning what you know into clear, structured
+          thought out loud is a different skill. Read a topic for{" "}
+          <span className="text-premium font-medium">3 minutes</span>, explain
+          it for{" "}
+          <span className="text-premium font-medium">3 minutes</span>, and see
+          exactly where your{" "}
+          <span className="text-ink">understanding</span> holds and where it
+          thins out.
         </p>
 
         <p
@@ -226,9 +250,11 @@ export const TopicScreen = ({
           className="mt-16 text-[14px] italic fade-up"
           style={{ animationDelay: "500ms" }}
         >
-          <span className="text-premium">Clarity</span>{" "}
-          <span className="text-whisper">comes from</span>{" "}
-          <span className="text-premium">articulation</span>.
+          <ShineText>
+            <span className="text-premium">Clarity</span>{" "}
+            <span className="text-whisper">comes from</span>{" "}
+            <span className="text-premium">articulation</span>.
+          </ShineText>
         </p>
 
         {/* Product preview */}
@@ -251,6 +277,32 @@ export const TopicScreen = ({
           <p className="mt-4 text-center text-[13px] text-whisper">
             A quick look at a session.
           </p>
+        </section>
+
+        {/* Who it's for */}
+        <section
+          id="who"
+          className="mt-24 max-w-3xl mx-auto scroll-mt-24 fade-up"
+          style={{ animationDelay: "580ms" }}
+        >
+          <p className="text-[12px] tracking-[0.22em] uppercase text-premium mb-5 text-center font-medium">
+            Who it&rsquo;s for
+          </p>
+          <h2 className="font-serif text-[28px] sm:text-[32px] leading-tight text-ink text-center">
+            For people who know things
+            <br className="hidden sm:block" />{" "}
+            <span className="text-premium">and want to say them well.</span>
+          </h2>
+          <div className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-hairline bg-hairline sm:grid-cols-2 text-left">
+            {AUDIENCES.map((a) => (
+              <div key={a.who} className="bg-paper p-7">
+                <h3 className="font-serif text-[20px] text-ink">{a.who}</h3>
+                <p className="mt-3 text-[14px] leading-[1.75] text-whisper">
+                  {a.why}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {/* About — why this exists */}
@@ -305,7 +357,7 @@ export const TopicScreen = ({
           className="mt-24 text-[13px] text-whisper fade-up"
           style={{ animationDelay: "700ms" }}
         >
-          Read deeply. Speak clearly. Improve over time.
+          <ShineText>Knowing it is the start. Articulating it is the proof.</ShineText>
         </p>
       </div>
     </main>

@@ -24,13 +24,13 @@ const Index = () => {
   const session = useSession();
 
   useEffect(() => {
-    document.title = "Comprehendly \u2014 Think clearly. Speak simply.";
+    document.title = "Comprehendly \u2014 You know it. Can you articulate it?";
     const meta =
       document.querySelector('meta[name="description"]') ??
       Object.assign(document.createElement("meta"), { name: "description" });
     meta.setAttribute(
       "content",
-      "Comprehendly is a calm space to read deeply, then explain ideas in your own words. Think clearly. Speak simply.",
+      "You can speak, but can you articulate what you know? Read a topic for 3 minutes, explain it for 3 minutes, and see where your understanding holds.",
     );
     if (!meta.parentElement) document.head.appendChild(meta);
   }, []);
