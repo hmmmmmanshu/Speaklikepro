@@ -3,6 +3,8 @@ import { AnimatedShinyText } from "@/components/magicui/animated-shiny-text";
 import { cn } from "@/lib/utils";
 import { useTopics } from "@/hooks/use-content";
 import type { SubtopicSelection, TopicWithSubtopics } from "@/types/speakos";
+import { HowItWorks } from "./HowItWorks";
+import { SiteFooter } from "./SiteFooter";
 
 const FAQS = [
   {
@@ -82,8 +84,14 @@ export const TopicScreen = ({
   };
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: "smooth" });
 
+  const pickTopic = (t: TopicWithSubtopics) => {
+    setActive(t);
+    scrollToId("subjects");
+  };
+
   return (
-    <main className="min-h-screen px-6 py-20 fade-in relative">
+    <>
+    <main className="min-h-screen px-6 pt-20 pb-24 fade-in relative">
       <nav className="fixed inset-x-0 top-0 z-40 border-b border-hairline bg-paper/85 backdrop-blur-md">
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
           <button
@@ -92,7 +100,13 @@ export const TopicScreen = ({
           >
             Comprehendly
           </button>
-          <div className="flex items-center gap-7">
+          <div className="flex items-center gap-5 sm:gap-7">
+            <button
+              onClick={() => scrollToId("how-it-works")}
+              className="text-[14px] text-ink-soft transition-colors duration-300 hover:text-ink"
+            >
+              How it works
+            </button>
             <button
               onClick={() => scrollToId("about")}
               className="text-[14px] text-ink-soft transition-colors duration-300 hover:text-ink"
@@ -159,7 +173,8 @@ export const TopicScreen = ({
 
         {/* Subject cloud \u2014 stays stable; subtopics open in the panel below */}
         <div
-          className="mt-10 flex flex-wrap justify-center gap-2.5 fade-up relative z-10"
+          id="subjects"
+          className="mt-10 flex flex-wrap justify-center gap-2.5 fade-up relative z-10 scroll-mt-40"
           style={{ animationDelay: "260ms" }}
         >
           {(topics ?? []).map((c, i) => {
@@ -231,28 +246,13 @@ export const TopicScreen = ({
           <span className="text-premium">articulation</span>.
         </p>
 
-        {/* Product preview */}
-        <section
-          className="mt-20 max-w-3xl mx-auto fade-up"
-          style={{ animationDelay: "550ms" }}
-        >
-          <div className="overflow-hidden rounded-2xl border border-hairline bg-paper-tint shadow-sm">
-            <video
-              src="/comprehendly-preview.mp4"
-              className="block h-auto w-full"
-              autoPlay
-              muted
-              loop
-              playsInline
-              controls
-              preload="metadata"
-            />
-          </div>
-          <p className="mt-4 text-center text-[13px] text-whisper">
-            A quick look at a session.
-          </p>
-        </section>
+      </div>
 
+      <div className="w-full max-w-5xl mx-auto">
+        <HowItWorks />
+      </div>
+
+      <div className="w-full max-w-3xl mx-auto text-center">
         {/* About — why this exists */}
         <section
           id="about"
@@ -301,13 +301,15 @@ export const TopicScreen = ({
           </div>
         </section>
 
-        <p
-          className="mt-24 text-[13px] text-whisper fade-up"
-          style={{ animationDelay: "700ms" }}
-        >
-          Read deeply. Speak clearly. Improve over time.
-        </p>
       </div>
     </main>
+
+    <SiteFooter
+      topics={topics ?? []}
+      onStart={scrollToTop}
+      onScrollTo={scrollToId}
+      onPickTopic={pickTopic}
+    />
+    </>
   );
 };
